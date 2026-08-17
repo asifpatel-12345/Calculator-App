@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+        }
+        .calculator {
+            background: #0f3460;
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            width: 340px;
+        }
+        #display {
+            width: 100%;
+            height: 80px;
+            background: #1a1a2e;
+            border: none;
+            border-radius: 20px;
+            color: #fff;
+            font-size: 32px;
+            text-align: right;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        button {
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            border: none;
+            border-radius: 18px;
+            background: #1a1a2e;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #0a0a15;
+            transition: all 0.1s ease;
+        }
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #0a0a15;
+        }
+        .operator {
+            background: #e94560;
+            box-shadow: 0 5px 0 #a02040;
+            color: white;
+        }
+        .equal {
+            background: #00d2ff;
+            box-shadow: 0 5px 0 #0090b0;
+            color: #1a1a2e;
+            grid-column: span 2;
+        }
+        .clear {
+            background: #533483;
+            box-shadow: 0 5px 0 #2e1a4a;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button class="operator" onclick="deleteLast()">⌫</button>
+            <button class="operator" onclick="appendValue('%')">%</button>
+            <button class="operator" onclick="appendValue('/')">÷</button>
+            
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button class="operator" onclick="appendValue('*')">×</button>
+            
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button class="operator" onclick="appendValue('-')">−</button>
+            
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button class="operator" onclick="appendValue('+')">+</button>
+            
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+
+        function appendValue(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                // Safe evaluation for college project
+                let result = Function('"use strict"; return (' + display.value + ')')();
+                if (result === undefined || !isFinite(result)) {
+                    display.value = 'Error';
+                } else {
+                    display.value = result;
+                }
+            } catch (e) {
+                display.value = 'Error';
+            }
+        }
+
+        // Keyboard support (extra points ke liye!)
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+            if (key >= '0' && key <= '9' || key === '.' || key === '%' || key === '+' || key === '-' || key === '*' || key === '/') {
+                appendValue(key);
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault();
+                calculate();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            } else if (key === 'Escape' || key === 'c' || key === 'C') {
+                clearDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
